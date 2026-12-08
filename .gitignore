@@ -1,2 +1,3 @@
 build/*
 *.spec
+terminal-command/*.spec
