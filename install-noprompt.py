@@ -55,3 +55,5 @@ StartupNotify=true
 
 print("Microsoft Edge installer\n")
 file=input("Microsoft Edge x86_64 .deb file: ")
+print(f"Installing Edge from file {file}")
+install(file)
