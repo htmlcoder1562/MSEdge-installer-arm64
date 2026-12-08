@@ -54,11 +54,6 @@ Type=Application
 Categories=Network;WebBrowser;
 StartupNotify=true
 ''')
-    os.chdir(SETUP_PATH)
-    if input("Add terminal command? (Y/n): ").lower()!="n":
-        print("Admin access required to copy file.")
-        subprocess.run(["sudo", "cp", "./terminal-command/dist/microsoft-edge", "/usr/bin/"])
-        print("File copied. Run microsoft-edge to use it.")
     print("Installation finished!")
     
 
