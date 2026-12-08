@@ -5,8 +5,6 @@ SETUP_PATH=os.getcwd()
 
 def install(file: str):
     install_path=f"/home/{getpass.getuser()}/.MicrosoftEdge"
-    print("Will install under "+install_path)
-    input("Press Enter to continue.")
     print("Installing.")
     print("Extracting file")
     os.mkdir(install_path)
@@ -54,41 +52,6 @@ Type=Application
 Categories=Network;WebBrowser;
 StartupNotify=true
 ''')
-    print("Installation finished!")
-    
 
 print("Microsoft Edge installer\n")
-if len(argv)>1:
-    if argv[1]=="install":
-        file=argv[1]
-        if input(f"Install Microsoft Edge from file {file}? ").lower()=="y":
-            install(file)
-        else:
-            print("Exiting.")
-    else:
-        if input("Uninstall? (y/N): ").lower()!="y":
-            print("Will not uninstall.")
-            exit()
-        print("Uninstalling. Do not cancel!")
-        print("Collecting data...")
-        try:
-            with open(f"/home/{getpass.getuser()}/.local/share/applications/MicrosoftEdge.desktop", "r") as file:
-                install_path=file.read().split("Exec=")[1].split("\n")[0]
-        except FileNotFoundError:
-            print("Microsoft Edge is not installed. Exiting.")
-            exit()
-        try:
-            with open("/usr/bin/microsoft-edge", "r") as file:
-                terminal_command=True
-        except FileNotFoundError:
-            terminal_command=False
-        print("Removing desktop file")
-        os.remove(f"/home/{getpass.getuser()}/.local/share/applications/MicrosoftEdge.desktop")
-        print("Removing Edge")
-        subprocess.run(["rm", f"/home/{getpass.getuser()}/.MicrosoftEdge", "-r"])
-        if terminal_command:
-            print("Removing terminal command. (Admin required)")
-            subprocess.run(["sudo", "rm", "/usr/bin/microsoft-edge"])
-        print("Removed.")
-else:
-    print("Error: Please run msedge-installer path/to/x64/.deb/file")
+file=input("Microsoft Edge x86_64 .deb file: ")
