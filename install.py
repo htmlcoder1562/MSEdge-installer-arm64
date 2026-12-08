@@ -70,4 +70,4 @@ if len(argv)>1:
     else:
         print("Exiting.")
 else:
-    print("Error: Please run msedge-installer path/to/x64/.deb/file")
+    print("Error: Please run msedge-installer path/to/x86_64/.deb/file")
