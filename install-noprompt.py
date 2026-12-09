@@ -54,6 +54,8 @@ StartupNotify=true
 ''')
 
 print("Microsoft Edge installer\n")
-file=input("Microsoft Edge x86_64 .deb file: ")
+print("Please provide a path to the Microsoft Edge x86_64 .deb file.")
+print("Go to microsoft.com/edge to download it.")
+file=input("Microsoft Edge .deb file: ")
 print(f"Installing Edge from file {file}")
 install(file)
