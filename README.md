@@ -1,5 +1,7 @@
 # Microsoft Edge on ARM! [^info]
 This project is simply to make an installer that uses an x86_64 .deb and installs Edge. **This project is intended for Debian and has not been tested anywhere else!**
+
+Using Microsoft Edge on my Raspberry Pi (arm64, not x86_64):
 ![Using Edge on a Pi](pictures/msedge-example.png)
 ## Install
 First, let's decide what to run. Do we use `install.py` or `install-noprompt.py`? Here's the difference:
