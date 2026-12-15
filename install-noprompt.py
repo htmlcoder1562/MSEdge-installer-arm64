@@ -36,9 +36,9 @@ def install(file: str):
     os.remove("data.tar")
     print("Finished extracting.")
     subprocess.run(["wget", edge_icon])
-    subprocess.run(["mv", edge_icon_save, SETUP_PATH+"/icon.png"])
+    subprocess.run(["mv", edge_icon_save, install_path+"/icon.png"])
     try:
-        with open(SETUP_PATH+"/icon.png", "r"):
+        with open(install_path+"/icon.png", "r"):
             icon_autoinstalled=True
     except FileNotFoundError:
         icon_autoinstalled=False
