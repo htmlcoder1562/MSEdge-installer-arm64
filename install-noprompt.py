@@ -2,6 +2,8 @@ import os, subprocess, getpass
 from sys import argv
 DESKTOP_FILE=f"/home/{getpass.getuser()}/.local/share/applications/MicrosoftEdge.desktop"
 SETUP_PATH=os.getcwd()
+edge_icon="https://edgestatic.azureedge.net/shared/cms/lrs1c69a1j/section-images/2c3f3c46bd764335beec466a0acfde0e-png-w639.avif"
+edge_icon_save="2c3f3c46bd764335beec466a0acfde0e-png-w639.avif"
 
 def install(file: str):
     install_path=f"/home/{getpass.getuser()}/.MicrosoftEdge"
@@ -33,10 +35,19 @@ def install(file: str):
     subprocess.run(["7z", "x", "data.tar"])
     os.remove("data.tar")
     print("Finished extracting.")
-    icon_path=input("Please provide a path to the Microsoft Edge icon (leave blank for none): ")
+    subprocess.run(["wget", edge_icon])
+    subprocess.run(["mv", edge_icon_save, SETUP_PATH+"/icon.png"])
+    try:
+        with open(SETUP_PATH+"/icon.png", "r"):
+            icon_autoinstalled=True
+    except FileNotFoundError:
+        icon_autoinstalled=False
+    if not icon_autoinstalled:
+        print("Icon didn't download. Manual action required.")
+        icon_path=input("Please provide a path to the Microsoft Edge icon (leave blank for none): ")
     if install_path.endswith("/"):
         install_path=install_path.rstrip("/")
-    if icon_path!="":
+    if icon_path!="" and icon_autoinstalled==False:
         subprocess.run(["cp", icon_path, install_path+"/icon.png"])
     print("Creating menu button")
     subprocess.run(["touch", DESKTOP_FILE])
@@ -46,7 +57,7 @@ def install(file: str):
 Name=Microsoft Edge
 Comment=Search the web
 Exec={install_path}/data/usr/bin/microsoft-edge-stable
-{(f"Icon={install_path+"/icon.png"}" if icon_path!="" else "")}
+{(f"Icon={install_path+"/icon.png"}" if icon_path!="" or icon_autoinstalled==True else "")}
 Terminal=false
 Type=Application
 Categories=Network;WebBrowser;
