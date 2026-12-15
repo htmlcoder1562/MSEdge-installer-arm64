@@ -45,6 +45,8 @@ def install(file: str):
     if not icon_autoinstalled:
         print("Icon didn't download. Manual action required.")
         icon_path=input("Please provide a path to the Microsoft Edge icon (leave blank for none): ")
+    else:
+        icon_path=""
     if install_path.endswith("/"):
         install_path=install_path.rstrip("/")
     if icon_path!="" and icon_autoinstalled==False:
