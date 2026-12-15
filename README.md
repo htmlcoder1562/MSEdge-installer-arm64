@@ -18,7 +18,7 @@ If you want to add Edge to PATH, use `install.py` along with the entire reposito
 Same as install, let's see the difference:
 |  | uninstall.py | uninstall-noprompt.py |
 |--|------------|---------|
-| Unnstalls from PATH | Yes | Yes |
+| Uninstalls from PATH | Yes | Yes |
 | Has confirmations | Yes | No |
 
 So, it's really about which is faster to you.
